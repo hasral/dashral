@@ -355,5 +355,7 @@
     "few": "{count} أحرف",
     "many": "{count} حرفًا",
     "other": "{count} حرف"
-  }
+  },
+  "back": "رجوع",
+  "tourStep": "الخطوة {index} من {total}"
 }

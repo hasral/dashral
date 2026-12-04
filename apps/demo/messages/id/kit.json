@@ -295,5 +295,7 @@
   "characterCount": {
     "one": "{count} karakter",
     "other": "{count} karakter"
-  }
+  },
+  "back": "Kembali",
+  "tourStep": "Langkah {index} dari {total}"
 }

@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Product Tour (`@dashral/product-tour`): a guided tour in one tag. Each step dims the page around one element (a CSS selector, a ref or a function), lights it up and explains it in a card beside it; the spotlight and the card glide from step to step, a step without a target sits in the middle of the screen, the card finds another side when there isn't room, and a target out of view is scrolled in. The arrow keys step, Escape closes and focus goes back where it was. `trigger` or `open`, `step`, `onFinish`, `media` for a picture in a step
+
 ## [1.11.0] - 2026-11-18
 
 ### Added

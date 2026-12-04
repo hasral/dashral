@@ -291,6 +291,9 @@ export const defaultMessages = {
   removeLink: "Remove link",
   invalidLink: "Enter a full link, such as example.com",
   characterCount: { one: "{count} character", other: "{count} characters" } as Message,
+  // Product tour
+  back: "Back",
+  tourStep: "Step {index} of {total}",
 }
 
 export type LocaleMessages = typeof defaultMessages

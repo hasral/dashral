@@ -295,5 +295,7 @@
   "characterCount": {
     "one": "{count} character",
     "other": "{count} characters"
-  }
+  },
+  "back": "Back",
+  "tourStep": "Step {index} of {total}"
 }

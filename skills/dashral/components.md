@@ -696,6 +696,12 @@ Use: A little more under a button, without leaving the page: a few filters, a sh
 Not for: A list of actions: Dropdown Menu. A hint on hover: Tooltip or Hover Card. A task that needs the whole page's attention: Dialog or Sheet.
 Docs: http://localhost:3001/components/popover.md
 
+### Product Tour (`@dashral/product-tour`)
+A guided tour that dims the page around one element at a time and explains it in a card beside it.
+Use: Showing new users around an app on their first visit, a step per part of the screen. Pointing out a new feature where it lives, in a step or two.
+Not for: A one-line hint on one control: Tooltip or Popover. Setup the user must finish, with fields to fill: Steps in a page or a Dialog. An announcement that isn't about a place on the screen: Banner or Toast.
+Docs: http://localhost:3001/components/product-tour.md
+
 ### Sheet (`@dashral/sheet`)
 A panel that slides in from the edge of the screen.
 Use: A side task over the page, without leaving it: filters, a record's details, a quick edit. On phones, the app's menu or a form too long for a dialog.

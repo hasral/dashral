@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-04
+
 ### Added
 
 - Product Tour (`@dashral/product-tour`): a guided tour in one tag. Each step dims the page around one element (a CSS selector, a ref or a function), lights it up and explains it in a card beside it; the spotlight and the card glide from step to step, a step without a target sits in the middle of the screen, the card finds another side when there isn't room, and a target out of view is scrolled in. The arrow keys step, Escape closes and focus goes back where it was. `trigger` or `open`, `step`, `onFinish`, `media` for a picture in a step
@@ -258,7 +260,8 @@ The first release of Dashral: React components, their motion editions and a Next
 - The dashboard (`apps/demo`): Classic and Inset templates on Next.js 16 with an overview, files, settings, pricing, sign-in and sign-up, error pages, ⌘K search, notifications, a live theme customizer and three languages
 - `pnpm dashral init` sets up your own app from a fresh clone (template, pages, languages, name and look), and `pnpm dashral update` brings in later releases
 
-[Unreleased]: https://github.com/hasral/dashral/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/hasral/dashral/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/hasral/dashral/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/hasral/dashral/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/hasral/dashral/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/hasral/dashral/compare/v1.8.0...v1.9.0

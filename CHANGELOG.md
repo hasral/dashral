@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-11
+
 ### Added
 
 - Diff Viewer (`@dashral/diff-viewer`): what changed between two texts in one tag, `oldValue` and `newValue`. Split or unified (split shows as unified below 640px), the changed words marked inside a changed line, long runs of unchanged lines folded behind a button that grows them open in place, the code colored by its language like Code Block, and the added and removed lines counted in the header. Removed lines are `<del>`, added ones `<ins>`. `view`, `context`, `wordDiff`, `wrap`, `lineNumbers`, `actions` for your own buttons (Accept, Reject). Code Block now also exports `codeTokenColors`
@@ -268,7 +270,8 @@ The first release of Dashral: React components, their motion editions and a Next
 - The dashboard (`apps/demo`): Classic and Inset templates on Next.js 16 with an overview, files, settings, pricing, sign-in and sign-up, error pages, ⌘K search, notifications, a live theme customizer and three languages
 - `pnpm dashral init` sets up your own app from a fresh clone (template, pages, languages, name and look), and `pnpm dashral update` brings in later releases
 
-[Unreleased]: https://github.com/hasral/dashral/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/hasral/dashral/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/hasral/dashral/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/hasral/dashral/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/hasral/dashral/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/hasral/dashral/compare/v1.9.0...v1.10.0

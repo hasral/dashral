@@ -226,6 +226,12 @@ Use: Facts about one record as label and value: a customer, an order, an invoice
 Not for: Many records: Table or Data Table. Values people edit: a form.
 Docs: http://localhost:3001/components/description-list.md
 
+### Diff Viewer (`@dashral/diff-viewer`)
+What changed between two texts: split or unified, changed words marked, unchanged lines folded.
+Use: Showing what changed before someone accepts it: an AI's suggested edit, a config change, a pull request. History: a record's or a document's earlier version beside the current one.
+Not for: Code to read, not compare: Code Block. A list of field changes in an audit log: Timeline or Description List.
+Docs: http://localhost:3001/components/diff-viewer.md
+
 ### Image (`@dashral/image`)
 A picture that never pops in: its box breathes while it loads, it fades in, and a new picture crossfades over the old one with a spinner meanwhile.
 Use: A picture that loads from the network: a product photo, a cover, an article's lead, a thumbnail in a list. A picture that changes while it's on screen: a product's views, a variant, a chosen file.

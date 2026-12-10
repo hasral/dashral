@@ -107,7 +107,9 @@ export function Odometer({
     leave: (dir: number) => (reduced ? { opacity: 0 } : { opacity: 0, y: `${dir * -travel}%`, ...(roll && { filter: "blur(2px)" }) }),
   }
   return (
-    <motion.span className={cn("flex justify-center overflow-hidden", className)} style={{ width }}>
+    // A number's columns always run left to right, Arabic pages included: in a right-to-left row they'd be laid out
+    // backwards ("100%" as "%001"). Arabic digits are written left to right inside a number too.
+    <motion.span dir="ltr" className={cn("flex justify-center overflow-hidden", className)} style={{ width }}>
       <span ref={inner} className="relative flex w-max shrink-0">
         {/* popLayout lifts a leaving column out of the row at once, so the new width is measured straight away. */}
         <AnimatePresence mode="popLayout" initial={false} custom={rise}>

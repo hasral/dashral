@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Diff Viewer (`@dashral/diff-viewer`): what changed between two texts in one tag, `oldValue` and `newValue`. Split or unified (split shows as unified below 640px), the changed words marked inside a changed line, long runs of unchanged lines folded behind a button that grows them open in place, the code colored by its language like Code Block, and the added and removed lines counted in the header. Removed lines are `<del>`, added ones `<ins>`. `view`, `context`, `wordDiff`, `wrap`, `lineNumbers`, `actions` for your own buttons (Accept, Reject). Code Block now also exports `codeTokenColors`
 
+### Fixed
+
+- The Motion editions' rolling numbers (Badge, Button, Funnel Chart, Number Input, Progress, Slider) showed their digits backwards on right-to-left pages ("100%" as "%001"): a number's columns now always run left to right
+
 ## [1.12.0] - 2026-12-04
 
 ### Added

@@ -294,6 +294,17 @@ export const defaultMessages = {
   // Product tour
   back: "Back",
   tourStep: "Step {index} of {total}",
+  // Diff
+  diffChanges: "Changes",
+  diffView: "View",
+  diffSplit: "Split",
+  diffUnified: "Unified",
+  diffAdded: { one: "{count} line added", other: "{count} lines added" } as Message,
+  diffRemoved: { one: "{count} line removed", other: "{count} lines removed" } as Message,
+  diffAddedLine: "Added:",
+  diffRemovedLine: "Removed:",
+  diffShowUnchanged: { one: "Show {count} unchanged line", other: "Show {count} unchanged lines" } as Message,
+  diffNoChanges: "No changes",
 }
 
 export type LocaleMessages = typeof defaultMessages

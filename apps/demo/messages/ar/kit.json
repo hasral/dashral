@@ -357,5 +357,36 @@
     "other": "{count} حرف"
   },
   "back": "رجوع",
-  "tourStep": "الخطوة {index} من {total}"
+  "tourStep": "الخطوة {index} من {total}",
+  "diffChanges": "التغييرات",
+  "diffView": "العرض",
+  "diffSplit": "متجاور",
+  "diffUnified": "موحّد",
+  "diffAdded": {
+    "zero": "لم تُضف أي أسطر",
+    "one": "أُضيف سطر واحد",
+    "two": "أُضيف سطران",
+    "few": "أُضيفت {count} أسطر",
+    "many": "أُضيف {count} سطرًا",
+    "other": "أُضيف {count} سطر"
+  },
+  "diffRemoved": {
+    "zero": "لم تُحذف أي أسطر",
+    "one": "حُذف سطر واحد",
+    "two": "حُذف سطران",
+    "few": "حُذفت {count} أسطر",
+    "many": "حُذف {count} سطرًا",
+    "other": "حُذف {count} سطر"
+  },
+  "diffAddedLine": "أُضيف:",
+  "diffRemovedLine": "حُذف:",
+  "diffShowUnchanged": {
+    "zero": "إظهار الأسطر غير المتغيرة",
+    "one": "إظهار سطر واحد غير متغير",
+    "two": "إظهار سطرين غير متغيرين",
+    "few": "إظهار {count} أسطر غير متغيرة",
+    "many": "إظهار {count} سطرًا غير متغير",
+    "other": "إظهار {count} سطر غير متغير"
+  },
+  "diffNoChanges": "لا توجد تغييرات"
 }

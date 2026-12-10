@@ -297,5 +297,24 @@
     "other": "{count} karakter"
   },
   "back": "Kembali",
-  "tourStep": "Langkah {index} dari {total}"
+  "tourStep": "Langkah {index} dari {total}",
+  "diffChanges": "Perubahan",
+  "diffView": "Tampilan",
+  "diffSplit": "Berdampingan",
+  "diffUnified": "Gabungan",
+  "diffAdded": {
+    "one": "{count} baris ditambahkan",
+    "other": "{count} baris ditambahkan"
+  },
+  "diffRemoved": {
+    "one": "{count} baris dihapus",
+    "other": "{count} baris dihapus"
+  },
+  "diffAddedLine": "Ditambahkan:",
+  "diffRemovedLine": "Dihapus:",
+  "diffShowUnchanged": {
+    "one": "Tampilkan {count} baris yang tidak berubah",
+    "other": "Tampilkan {count} baris yang tidak berubah"
+  },
+  "diffNoChanges": "Tidak ada perubahan"
 }

@@ -226,4 +226,4 @@ function CodeBlock({
   )
 }
 
-export { CodeBlock, type CodeBlockProps, type CodeTab }
+export { CodeBlock, tokenColors as codeTokenColors, type CodeBlockProps, type CodeTab }

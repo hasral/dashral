@@ -12,7 +12,7 @@
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-155dfc?style=flat-square"></a>
   <a href="https://dashral.com/docs/installation"><img alt="shadcn registry: @dashral" src="https://img.shields.io/badge/shadcn%20registry-%40dashral-111111?style=flat-square"></a>
   <a href="https://www.npmjs.com/package/@dashral/ui"><img alt="npm: @dashral/ui" src="https://img.shields.io/npm/v/%40dashral%2Fui?style=flat-square&label=npm%20%40dashral%2Fui&color=111111"></a>
-  <img alt="121 components" src="https://img.shields.io/badge/components-121-155dfc?style=flat-square">
+  <img alt="122 components" src="https://img.shields.io/badge/components-122-155dfc?style=flat-square">
   <img alt="35 blocks" src="https://img.shields.io/badge/blocks-35-155dfc?style=flat-square">
   <img alt="36 motion editions" src="https://img.shields.io/badge/motion%20editions-36-155dfc?style=flat-square">
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-111111?style=flat-square">
@@ -329,7 +329,7 @@ Dashral Pro builds on this repository with the dashboards and apps a product nee
 
 | | Free | Pro |
 | --- | :---: | :---: |
-| 121 accessible components (seven for AI chat), docs and the shadcn registry | ✓ | ✓ |
+| 122 accessible components (seven for AI chat), docs and the shadcn registry | ✓ | ✓ |
 | 35 blocks: an AI assistant, headers, sidebars, dashboard, heroes, features, pricing, testimonials, FAQ, calls to action, footers, sign-in, profile settings, a 404 page | ✓ | ✓ |
 | Classic dashboard template: overview, finance, projects, support, inventory, monitoring, files, AI assistant, getting started, settings, pricing, sign-in and error pages | ✓ | ✓ |
 | Inset dashboard template: overview, customers, invoices, activity, reports, team, billing, API keys, integrations, settings and pricing, in black and white | ✓ | ✓ |

@@ -297,5 +297,24 @@
     "other": "{count} characters"
   },
   "back": "Back",
-  "tourStep": "Step {index} of {total}"
+  "tourStep": "Step {index} of {total}",
+  "diffChanges": "Changes",
+  "diffView": "View",
+  "diffSplit": "Split",
+  "diffUnified": "Unified",
+  "diffAdded": {
+    "one": "{count} line added",
+    "other": "{count} lines added"
+  },
+  "diffRemoved": {
+    "one": "{count} line removed",
+    "other": "{count} lines removed"
+  },
+  "diffAddedLine": "Added:",
+  "diffRemovedLine": "Removed:",
+  "diffShowUnchanged": {
+    "one": "Show {count} unchanged line",
+    "other": "Show {count} unchanged lines"
+  },
+  "diffNoChanges": "No changes"
 }

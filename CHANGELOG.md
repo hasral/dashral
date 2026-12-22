@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Dashral's MCP server (`@dashral/mcp`, in `packages/mcp`): `claude mcp add dashral -- npx -y @dashral/mcp`, or the same command in Cursor, VS Code or Claude Desktop, and a coding agent searches the components, Motion editions, blocks, screens and templates by what it needs, reads their docs as Markdown and gets the install command or the source from the registry. Four read-only tools (`search`, `get_docs`, `get_source`, `list`); Pro source with `DASHRAL_LICENSE_KEY`. No dependencies, Node 20 or later
+
 ## [1.13.0] - 2026-12-11
 
 ### Added

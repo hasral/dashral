@@ -1,0 +1,32 @@
+{
+  "name": "@dashral/mcp",
+  "version": "0.1.0",
+  "description": "Dashral's MCP server: your coding agent searches Dashral's components, blocks and templates, reads their docs and gets their source.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "dashral-mcp": "index.mjs"
+  },
+  "files": [
+    "index.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://dashral.com/docs/ai#mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hasral/dashral.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": "https://github.com/hasral/dashral/issues",
+  "keywords": [
+    "dashral",
+    "mcp",
+    "model-context-protocol",
+    "react",
+    "tailwindcss",
+    "shadcn",
+    "components"
+  ]
+}

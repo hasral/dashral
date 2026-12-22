@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/banner-dark.webp">
       <source media="(prefers-color-scheme: light)" srcset="./.github/assets/banner-light.webp">
-      <img alt="Dashral: React components and dashboards, ready to ship." src="./.github/assets/banner-light.webp" width="100%">
+      <img alt="Dashral: React components and dashboards your AI agent already knows." src="./.github/assets/banner-light.webp" width="100%">
     </picture>
   </a>
 </p>

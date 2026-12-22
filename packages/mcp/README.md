@@ -1,6 +1,6 @@
 # @dashral/mcp
 
-Dashral's MCP server. Your coding agent (Claude, Claude Code, Cursor, VS Code, Codex, Antigravity, …) searches Dashral's
+Dashral's MCP server. Your coding agent (Claude, Claude Code, Cursor, VS Code, Codex, Antigravity, v0, …) searches Dashral's
 components, Motion editions, blocks, screens and templates, reads their docs and Dashral's rules, and installs them
 with the shadcn CLI, so it builds with Dashral instead of guessing.
 
@@ -23,6 +23,7 @@ https://dashral.com/api/mcp
 | VS Code | `.vscode/mcp.json`: `{ "servers": { "dashral": { "type": "http", "url": "https://dashral.com/api/mcp" } } }` |
 | Codex | `~/.codex/config.toml`: `[mcp_servers.dashral]` then `url = "https://dashral.com/api/mcp"` |
 | Antigravity | `~/.gemini/config/mcp_config.json`: `{ "mcpServers": { "dashral": { "serverUrl": "https://dashral.com/api/mcp" } } }` |
+| v0 | Prompt form → **+** → **MCPs** → a custom MCP server with the URL, auth **No Auth** |
 
 Or run this package on your machine, for clients that start a server themselves:
 
@@ -65,7 +66,8 @@ claude mcp add --transport http dashral https://dashral.com/api/mcp \
   --header "Authorization: Bearer $DASHRAL_LICENSE_KEY"
 ```
 
-With this package, set it in the server's environment:
+In v0, pick **Bearer Token** as the custom server's auth and paste the key. With this package, set it in the
+server's environment:
 
 ```bash
 claude mcp add dashral --env DASHRAL_LICENSE_KEY=your-key -- npx -y @dashral/mcp

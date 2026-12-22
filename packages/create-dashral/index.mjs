@@ -45,7 +45,8 @@ Every other option goes to \`pnpm dashral init\`:
   --name "Your App"  --primary  --light  --dark  --card  --radius  --font  --yes
   Pro: --apps all|crm,kanban,…  --samples keep|remove
 
-Dashral Pro: accept the repository invitation GitHub emailed you, then let Git sign in to GitHub once, with the
+Dashral Pro: ask for access in your Dashral account (https://dashral.com/account/get-started), accept the
+repository invitation GitHub emails you, then let Git sign in to GitHub once, with the
 GitHub CLI (\`gh auth login\`) or over SSH (\`--from git@github.com:dashral-ui/dashral-pro.git\`).
 
 The theme customizer's "Copy setup command" at https://demo.dashral.com writes these flags for you.
@@ -171,7 +172,8 @@ function unreachable(err) {
   2. Your SSH key is on that GitHub account (\`ssh -T git@github.com\` greets you by name).`
   }
   return `Git couldn't open Dashral Pro: it's a private repository, so Git has to sign in to GitHub as the account that has access.
-  1. Accept the invitation (sent to the GitHub account you connected on Polar): ${proRepo}/invitations
+  1. Get access: in your Dashral account, Get started (https://dashral.com/account/get-started) invites the GitHub
+     account you linked there. Accept the invitation GitHub emails you: ${proRepo}/invitations
   2. Let Git sign in to GitHub once. The simplest way is the GitHub CLI (https://cli.github.com):
        gh auth login        (choose HTTPS, and yes to authenticate Git)
      Or use SSH if your key is on GitHub:
@@ -180,7 +182,7 @@ function unreachable(err) {
 }
 
 // The release: the newest version tag, or the one --release names.
-if (own.pro) console.log(`Dashral Pro is a private repository: Git signs in to GitHub as the account you connected on Polar.`)
+if (own.pro) console.log(`Dashral Pro is a private repository: Git signs in to GitHub as the account you linked on your Dashral account.`)
 console.log(`Looking for the releases of ${url}…`)
 const { out: listed, err: listError } = capture("git", ["ls-remote", "--tags", "--refs", url, "v*"])
 if (listed === null) fail(unreachable(listError))

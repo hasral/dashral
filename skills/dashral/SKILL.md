@@ -9,7 +9,7 @@ Dashral is a React 19 kit on Tailwind CSS v4 and Radix UI: 122 accessible compon
 
 ## Workflow
 
-1. **Find the piece by its job, not its markup.** Read components.md (and blocks.md for whole sections) to pick the component or block, then its page as Markdown for the real API: http://localhost:3001/components/<slug>.md, http://localhost:3001/blocks/<slug>.md, http://localhost:3001/components/<slug>/motion.md. The index of everything is http://localhost:3001/llms.txt.
+1. **Find the piece by its job, not its markup.** Read components.md (and blocks.md for whole sections) to pick the component or block, then its page as Markdown for the real API: http://localhost:3001/components/<slug>.md, http://localhost:3001/blocks/<slug>.md, http://localhost:3001/components/<slug>/motion.md. The index of everything is http://localhost:3001/llms.txt. With Dashral's MCP server connected (http://localhost:3001/api/mcp, or `npx -y @dashral/mcp`), its `search`, `get_docs` and `get_guide` tools do this for you.
 2. **Install it with the shadcn CLI**: `npx shadcn@latest add @dashral/<slug>` (several at once is fine). It copies the source into `components/dashral/` with everything it needs: the components it builds on, npm packages and theme tokens. Once per project, `npx shadcn@latest add @dashral/dashral-theme -y` gives the whole palette.
 3. **Import from where it landed**: `import { Button } from "@/components/dashral/button"`. With the npm package instead, `@dashral/ui/components/<slug>` (Motion: `@dashral/motion/components/<slug>`).
 4. **Use the props, not your own markup.** Every component is one tag with props (label, description, error, options, items). Copy the shape from the page's Usage, which is a whole component that runs as it is.

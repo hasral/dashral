@@ -15,6 +15,7 @@
   <img alt="122 components" src="https://img.shields.io/badge/components-122-155dfc?style=flat-square">
   <img alt="35 blocks" src="https://img.shields.io/badge/blocks-35-155dfc?style=flat-square">
   <img alt="36 motion editions" src="https://img.shields.io/badge/motion%20editions-36-155dfc?style=flat-square">
+  <a href="https://dashral.com/docs/ai#mcp"><img alt="MCP server: dashral.com/api/mcp" src="https://img.shields.io/badge/MCP-dashral.com%2Fapi%2Fmcp-111111?style=flat-square"></a>
   <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-111111?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
   <img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind%20CSS-v4-111111?style=flat-square">
@@ -31,12 +32,14 @@
   &nbsp;·&nbsp;
   <a href="https://dashral.com/templates"><b>Templates</b></a>
   &nbsp;·&nbsp;
+  <a href="https://dashral.com/docs/ai#mcp"><b>AI &amp; MCP</b></a>
+  &nbsp;·&nbsp;
   <a href="#-getting-started"><b>Install</b></a>
   &nbsp;·&nbsp;
   <a href="https://dashral.com/pricing"><b>Pro</b></a>
 </p>
 
-Dashral is a set of accessible React components and blocks, and a Next.js admin dashboard built from them. It's free and open source, and it moves the way good software does: numbers count, lines draw, highlights slide into place. Add any component or block to your project with the shadcn CLI, or start from the dashboard template. Built with Next.js 16, React 19, TypeScript, Tailwind CSS v4 and Radix UI.
+Dashral is a set of accessible React components and blocks, and a Next.js admin dashboard built from them. It's free and open source, and it moves the way good software does: numbers count, lines draw, highlights slide into place. Add any component or block to your project with the shadcn CLI, or start from the dashboard template, and connect your coding agent to Dashral's [MCP server](#use-it-with-your-coding-agent) so it builds with them too. Built with Next.js 16, React 19, TypeScript, Tailwind CSS v4 and Radix UI.
 
 ## Showcase
 
@@ -140,7 +143,7 @@ One monorepo: the components, the blocks and a dashboard built from them. Their 
 | **Components** · [`packages/ui`](packages/ui) | 121 accessible React components: inputs, selects, charts (area, line, bar and more), tables, overlays, a sidebar, seven for AI chat and more. The interactive ones are built on Radix UI. On npm as [`@dashral/ui`](https://www.npmjs.com/package/@dashral/ui). |
 | **Motion** · [`packages/motion`](packages/motion) | 36 components with motion/react on top: the same props and look as the kit's, one import to swap, doing what CSS alone can't. Numbers turn on odometer wheels (NumberInput, Badge, Slider's bubble, FunnelChart as its bars glide). Controls answer your hands: drag a Switch's thumb, stretch a Slider past its ends like a rubber band, swipe a Dialog down to close or a Tab to the next, sweep down a list of Checkboxes, hold a Button to confirm (five ways to show the hold). Limits are felt (a strain, a shake, a "Max 50"), toasts fold into a stack that spreads on hover, phones buzz. Menus and Selects spring out of their trigger with one highlight gliding from item to item, Popovers glide to new heights, a Reveal grows in and folds away without cutting a line (a whole list of rows too), a Swap trades what it shows in place, a Glide follows the layout to its new place and size, an ActionBar rises on a spring, Progress glides to each value and shines when done. The Sidebar springs its width as it folds, its current page and hover gliding from row to row; AlertDialog shakes when you click past it; InputOTP pops each character in and ripples when the code is full. A Button with morph changes its text label letter by letter (Follow to Following); Kbd's keys press in as you hold the real ones; ToggleGroup springs one background between its toggles; TimePicker's list glides its highlight and draws its tick. And the rest: Tabs, Accordion, Tooltip, Input, Textarea, SegmentedControl and RadioGroup on springs, gliding to new sizes. On npm as [`@dashral/motion`](https://www.npmjs.com/package/@dashral/motion). |
 | **Blocks** · [`packages/blocks`](packages/blocks) | 35 free blocks, whole pieces of a page: an AI assistant, headers, sidebars, dashboard cards, heroes, features, pricing, testimonials, FAQ, calls to action, footers, sign-in, profile settings and a 404 page. Each takes your own data and actions through its props, with sample content by default. See them live at [dashral.com/blocks](https://dashral.com/blocks). |
-| **MCP server** · [`packages/mcp`](packages/mcp) | Lets your coding agent (Claude Code, Cursor, VS Code, Claude Desktop) search the components, blocks, screens and templates, read their docs and get their install command or source. On npm as [`@dashral/mcp`](https://www.npmjs.com/package/@dashral/mcp). |
+| **MCP server** · [`packages/mcp`](packages/mcp) | Lets your coding agent (Claude, Claude Code, Cursor, VS Code, Codex) search the components, blocks, screens and templates, read their docs and Dashral's rules, and get their install command or source. Hosted at `https://dashral.com/api/mcp`, and on npm as [`@dashral/mcp`](https://www.npmjs.com/package/@dashral/mcp). |
 | **Dashboard** · [`apps/demo`](apps/demo) | A Next.js admin template built from the components, in two layouts: Classic (overview, finance, projects, support, inventory and monitoring dashboards, files, an AI assistant, getting started, settings, pricing, sign-in with two-factor and error pages) and Inset (eleven pages, in black and white), with ⌘K search over everything. |
 
 The details are the point. Motion runs on three durations and four curves written in CSS, so numbers count, lines draw and highlights slide the same way everywhere, and all of it steps aside for reduced motion; the Motion editions go further, with controls you drag, hold and sweep. Every component page lists what the keyboard does and what a screen reader hears. Colors, radius and card styles are CSS variables in light and dark, with a theme customizer in the dashboard, chart colors in a colorblind-safe order and status colors that keep text readable. English, Bahasa Indonesia and Arabic, laid out right to left, are built in.
@@ -327,14 +330,15 @@ The Motion editions are [`@dashral/motion`](https://www.npmjs.com/package/@dashr
 
 ## Use it with your coding agent
 
-Add Dashral's MCP server and your agent looks Dashral up before it writes UI: it searches by what you need, reads the
-component's docs and installs it with the shadcn CLI. In Claude Code:
+Connect Dashral's MCP server and your agent looks Dashral up before it writes UI: it searches by what you need, reads
+the component's docs and Dashral's rules, and installs it with the shadcn CLI. It's hosted, with nothing to install:
+add `https://dashral.com/api/mcp` in Claude (Settings → Connectors), or in Claude Code:
 
 ```bash
-claude mcp add dashral -- npx -y @dashral/mcp
+claude mcp add --transport http dashral https://dashral.com/api/mcp
 ```
 
-Cursor, VS Code and other clients: see [`packages/mcp`](packages/mcp). There's also an agent skill (`npx skills add hasral/dashral`) and plain-text docs for agents at [dashral.com/docs/ai](https://dashral.com/docs/ai).
+Cursor, VS Code, Codex and running it locally with `npx @dashral/mcp`: see [`packages/mcp`](packages/mcp) or [dashral.com/docs/ai](https://dashral.com/docs/ai#mcp). There's also an agent skill (`npx skills add hasral/dashral`) and plain-text docs for agents at [dashral.com/docs/ai](https://dashral.com/docs/ai).
 
 ## Dashral Pro
 

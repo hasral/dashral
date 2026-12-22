@@ -87,8 +87,9 @@ const isPro = (item) => item.edition === "pro"
 
 /** The command that adds it: the shadcn CLI, or create-dashral for a template (a whole project). */
 function installCommand(item) {
-  // Template slugs are classic-dashboard, inset-dashboard, saas-landing; create-dashral's --template takes the first word.
-  if (item.kind === "template") return `npx create-dashral@latest my-app ${isPro(item) ? "--pro " : ""}--template ${item.slug.replace(/-.*$/, "")}`
+  // The catalog gives each template its create-dashral command; an older catalog had none, and only classic-dashboard,
+  // inset-dashboard and saas-landing, whose --template is the first word of the slug.
+  if (item.kind === "template") return item.install ?? `npx create-dashral@latest my-app ${isPro(item) ? "--pro " : ""}--template ${item.slug.replace(/-.*$/, "")}`
   return `npx shadcn@latest add ${isPro(item) ? "@dashral-pro" : "@dashral"}/${registryName(item)}`
 }
 

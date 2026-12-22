@@ -207,7 +207,11 @@ export function createDashralServer({ site = "https://dashral.com", licenseKey =
     if (pro && !licenseKey) return `${item.name} is part of Dashral Pro, so its source needs a license. ${hint} Get Pro: ${site}/pricing\n\n${summary(item)}`
     const url = `${site}/r/${pro ? "pro/" : ""}${registryName(item)}.json`
     const res = await get(url, { headers: { "user-agent": userAgent, ...(pro ? { authorization: `Bearer ${licenseKey}` } : {}) } })
-    if (res.status === 401 || res.status === 403) return `The license key was refused for ${item.name} (HTTP ${res.status}): it may be revoked or mistyped. ${hint}`
+    if (res.status === 401 || res.status === 403 || res.status === 429) {
+      // The registry says why (a replaced key, a paused one, today's limit reached): pass that on as it is.
+      const reason = await res.json().then((body) => body?.message, () => null)
+      return `The license key was refused for ${item.name} (HTTP ${res.status}). ${reason || `It may be revoked or mistyped. ${hint}`}`
+    }
     if (!res.ok) throw new Error(`Couldn't load ${url} (HTTP ${res.status}).`)
     const entry = await res.json()
     const parts = [`# ${item.name} source`, `Install instead: ${installCommand(item)}`]

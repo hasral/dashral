@@ -1,14 +1,27 @@
 {
   "name": "@dashral/mcp",
-  "version": "0.1.0",
-  "description": "Dashral's MCP server: your coding agent searches Dashral's components, blocks and templates, reads their docs and gets their source.",
+  "version": "0.2.0",
+  "description": "Dashral's MCP server: your coding agent searches Dashral's components, blocks and templates, reads their docs and rules, and gets their source. Also hosted at https://dashral.com/api/mcp.",
   "license": "MIT",
   "type": "module",
   "bin": {
     "dashral-mcp": "index.mjs"
   },
+  "exports": {
+    ".": {
+      "types": "./core.d.ts",
+      "default": "./core.mjs"
+    },
+    "./core": {
+      "types": "./core.d.ts",
+      "default": "./core.mjs"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
-    "index.mjs"
+    "index.mjs",
+    "core.mjs",
+    "core.d.ts"
   ],
   "publishConfig": {
     "access": "public"
@@ -31,5 +44,6 @@
     "tailwindcss",
     "shadcn",
     "components"
-  ]
+  ],
+  "types": "./core.d.ts"
 }

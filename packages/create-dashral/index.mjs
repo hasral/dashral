@@ -13,7 +13,7 @@
 //   npx create-dashral my-site --pro --template saas --name "Acme"        (Pro's SaaS landing website, on its own)
 
 import { spawnSync } from "node:child_process"
-import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { argv, exit, platform, stdin, stdout, versions } from "node:process"
 import { createInterface } from "node:readline/promises"
@@ -213,14 +213,31 @@ if (flat && own.pro && !landing) {
 
 // Flat: the files are enough. The monorepo keeps the whole history: `pnpm dashral update` merges later releases into it.
 console.log(`\nCloning Dashral ${release} into ${folder}…`)
-const depth = flat ? ["--depth", "1"] : []
-if (run("git", ["-c", "advice.detachedHead=false", "clone", "--quiet", ...depth, "--branch", release, url, target]) !== 0) fail(`Couldn't clone ${url}.${access}`)
+/**
+ * Clones the release into the target, checked out at its tag with no branch yet (the monorepo starts its own main).
+ * Not `clone --branch <tag>`: Git warns "is not a commit!" when that tag is annotated, as Pro's releases are. The whole
+ * history and every tag for the monorepo (`pnpm dashral update` reads them); only the release, shallow, for a project
+ * of its own, whose history starts afresh.
+ */
+function cloneRelease(shallow) {
+  const git = (args) => run("git", ["-c", "advice.detachedHead=false", "-c", "init.defaultBranch=main", ...args], target) === 0
+  mkdirSync(target, { recursive: true })
+  const cloned =
+    git(["init", "--quiet"]) &&
+    git(["remote", "add", "origin", url]) &&
+    git(shallow ? ["fetch", "--quiet", "--depth", "1", "origin", `refs/tags/${release}:refs/tags/${release}`] : ["fetch", "--quiet", "--tags", "origin"]) &&
+    git(["checkout", "--quiet", release])
+  // Like a failed clone, leave nothing behind, so running it again starts clean.
+  if (!cloned) rmSync(target, { recursive: true, force: true })
+  return cloned
+}
+if (!cloneRelease(flat)) fail(`Couldn't clone ${url}.${access}`)
 if (flat && !readFileSync(join(target, "scripts/dashral.mjs"), "utf8").includes("--layout")) {
   // A release from before the flat layout: set it up as the monorepo.
   console.log(`  ${release} predates the flat layout, so it's set up as the monorepo.`)
   flat = false
   rmSync(target, { recursive: true, force: true })
-  if (run("git", ["-c", "advice.detachedHead=false", "clone", "--quiet", "--branch", release, url, target]) !== 0) fail(`Couldn't clone ${url}.${access}`)
+  if (!cloneRelease(false)) fail(`Couldn't clone ${url}.${access}`)
 }
 const restart = `It's a fresh copy, so you can delete ${folder} and start again.`
 if (landing && !readFileSync(join(target, "scripts/dashral.mjs"), "utf8").includes("--template saas")) {

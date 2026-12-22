@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `@dashral/mcp` 0.2.2 gives each template the command the catalog names for it, so a Pro dashboard or app's template starts with `create-dashral --pro --apps <name>`; with an older catalog it falls back to `--template` as before
 - `create-dashral` 0.3.2 says where Dashral Pro's repository access comes from now: Get started in your Dashral account invites the GitHub account linked there (it named Polar before), in `--help`, before cloning and when Git can't open the repository
+- `create-dashral` 0.3.3 clones a release without Git's `warning: refs/tags/v… is not a commit!`, which Dashral Pro's annotated release tags set off: it fetches the release and checks out its tag, and a failed fetch leaves no folder behind
 
 ## [1.13.0] - 2026-12-11
 

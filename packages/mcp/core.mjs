@@ -210,7 +210,7 @@ export function createDashralServer({ site = "https://dashral.com", licenseKey =
     if (res.status === 401 || res.status === 403 || res.status === 429) {
       // The registry says why (a replaced key, a paused one, today's limit reached): pass that on as it is.
       const reason = await res.json().then((body) => body?.message, () => null)
-      return `The license key was refused for ${item.name} (HTTP ${res.status}). ${reason || `It may be revoked or mistyped. ${hint}`}`
+      return `Dashral refused ${item.name}'s source (HTTP ${res.status}). ${reason || `The key may be revoked or mistyped. ${hint}`}`
     }
     if (!res.ok) throw new Error(`Couldn't load ${url} (HTTP ${res.status}).`)
     const entry = await res.json()

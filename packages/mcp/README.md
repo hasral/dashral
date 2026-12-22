@@ -56,9 +56,16 @@ Every tool only reads; nothing is written to your project.
 
 ## Dashral Pro
 
-Pro items show up in `search` and `list` for everyone. Their source needs your license key: make one in your account
-under [Billing → CLI access](https://dashral.com/account/billing).
+Pro items show up in `search` and `list` for everyone. For their source, the easiest way is to sign in: connect
+`https://dashral.com/api/mcp/pro` instead, in Claude, Claude Code, Cursor, VS Code or any client that signs in to MCP
+servers. It opens Dashral's sign-in, you allow the app, and your Pro opens, with no key to copy. Disconnect it any
+time from Security → Connected apps in your account.
 
+```bash
+claude mcp add --transport http dashral https://dashral.com/api/mcp/pro
+```
+
+Or use your license key: make one in your account under [Billing → CLI access](https://dashral.com/account/billing).
 Hosted, send it as a bearer token:
 
 ```bash

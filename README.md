@@ -338,7 +338,7 @@ add `https://dashral.com/api/mcp` in Claude (Settings → Connectors), or in Cla
 claude mcp add --transport http dashral https://dashral.com/api/mcp
 ```
 
-Cursor, VS Code, Codex, Antigravity, v0 and running it locally with `npx @dashral/mcp`: see [`packages/mcp`](packages/mcp) or [dashral.com/docs/ai](https://dashral.com/docs/ai#mcp). There's also an agent skill (`npx skills add hasral/dashral`) and plain-text docs for agents at [dashral.com/docs/ai](https://dashral.com/docs/ai).
+Cursor, VS Code, Codex, Antigravity, v0 and running it locally with `npx @dashral/mcp`: see [`packages/mcp`](packages/mcp) or [dashral.com/docs/ai](https://dashral.com/docs/ai#mcp). With Dashral Pro, connect `https://dashral.com/api/mcp/pro` and sign in, and the agent gets the Pro source too. There's also an agent skill (`npx skills add hasral/dashral`) and plain-text docs for agents at [dashral.com/docs/ai](https://dashral.com/docs/ai).
 
 ## Dashral Pro
 

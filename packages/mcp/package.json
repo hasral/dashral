@@ -1,6 +1,6 @@
 {
   "name": "@dashral/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Dashral's MCP server: your coding agent searches Dashral's components, blocks and templates, reads their docs and rules, and gets their source. Also hosted at https://dashral.com/api/mcp.",
   "license": "MIT",
   "type": "module",

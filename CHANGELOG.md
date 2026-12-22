@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Dashral's MCP server: connect `https://dashral.com/api/mcp` in Claude (Settings → Connectors), Claude Code (`claude mcp add --transport http dashral https://dashral.com/api/mcp`), Cursor, VS Code, Codex, Antigravity or v0, or run it locally with `npx -y @dashral/mcp` (`packages/mcp`). A coding agent searches the components, Motion editions, blocks, screens and templates by what it needs, reads their docs and Dashral's rules, and gets the install command or the source. Five read-only tools (`search`, `get_docs`, `get_source`, `get_guide`, `list`); Pro source with a license key (a bearer token, or `DASHRAL_LICENSE_KEY` locally). The package exports the tools without a transport (`createDashralServer`) to serve them your own way. No dependencies, Node 20 or later
+- Dashral's MCP server: connect `https://dashral.com/api/mcp` in Claude (Settings → Connectors), Claude Code (`claude mcp add --transport http dashral https://dashral.com/api/mcp`), Cursor, VS Code, Codex, Antigravity or v0, or run it locally with `npx -y @dashral/mcp` (`packages/mcp`). A coding agent searches the components, Motion editions, blocks, screens and templates by what it needs, reads their docs and Dashral's rules, and gets the install command or the source. Five read-only tools (`search`, `get_docs`, `get_source`, `get_guide`, `list`); Pro source by signing in at `https://dashral.com/api/mcp/pro`, or with a license key (a bearer token, or `DASHRAL_LICENSE_KEY` locally). The package exports the tools without a transport (`createDashralServer`) to serve them your own way. No dependencies, Node 20 or later
 
 ## [1.13.0] - 2026-12-11
 

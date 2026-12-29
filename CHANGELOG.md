@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Button (Motion) with `holdToConfirm` holds on phones: a long press started the browser's text selection (Copy), which took the touch away and ended the hold. Sliding a finger off the button still lets go of it
 - The dashboards' chart cards line up with their titles: the axis values and the legend sat 16 px too far to the left (Overview, Finance and Monitoring)
+- Number Input's number no longer jumps as it changes: it settled in from more than half the field's height away (20 px), now from 5 px, and the Motion edition's digits step half as far
 
 ### Changed
 

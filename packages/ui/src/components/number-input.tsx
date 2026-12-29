@@ -119,12 +119,12 @@ function NumberInputControl({ classNames: _classNames, ...controlProps }: Number
     [ref]
   )
 
-  /** The new number slides in from where it came: from below when it went up, from above when it went down. */
+  /** The new number settles in from a few pixels away: from below when it went up, from above when it went down. */
   function slide(direction: 1 | -1) {
     const input = inputRef.current
     if (!input || reducedMotion()) return
-    const ease = getComputedStyle(document.documentElement).getPropertyValue("--ease-enter").trim() || "ease-out"
-    input.animate([{ transform: `translateY(${direction * 55}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], {
+    const ease = getComputedStyle(document.documentElement).getPropertyValue("--ease-standard").trim() || "ease-out"
+    input.animate([{ transform: `translateY(${direction * 5}px)`, opacity: 0.3 }, { transform: "none", opacity: 1 }], {
       duration: cssDuration("--duration-standard", 240),
       easing: ease,
     })

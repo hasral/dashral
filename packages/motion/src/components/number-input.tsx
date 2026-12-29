@@ -406,7 +406,7 @@ function NumberInputControl({ classNames: _classNames, ...controlProps }: Omit<N
               )}
             >
               <motion.span className="flex items-baseline" style={{ x: pushX }}>
-                <Odometer value={current ?? 0} format={format} odometer={odometer} />
+                <Odometer value={current ?? 0} format={format} odometer={odometer} travel={25} />
                 {besideNumber && <Unit text={suffix} reduced={reduced} />}
               </motion.span>
             </span>

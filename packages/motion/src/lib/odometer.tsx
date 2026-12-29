@@ -66,12 +66,15 @@ export function Odometer({
   value,
   format,
   odometer,
+  travel: stepTravel = 55,
   className,
 }: {
   value: number
   format: Intl.NumberFormat
   /** "step" or "roll"; the nearest OdometerProvider's (or "step") when not given. */
   odometer?: OdometerStyle
+  /** How far a step moves, in percent of the digit's height. */
+  travel?: number
   className?: string
 }) {
   const reduced = useReducedMotion()
@@ -100,7 +103,7 @@ export function Odometer({
     return () => observer.disconnect()
   }, [reduced, roll, width])
 
-  const travel = roll ? 100 : 55
+  const travel = roll ? 100 : stepTravel
   const slot = {
     enter: (dir: number) => (reduced ? { opacity: 0 } : { opacity: 0, y: `${dir * travel}%`, ...(roll && { filter: "blur(2px)" }) }),
     shown: { opacity: 1, y: 0, ...(roll && { filter: "blur(0px)" }) },
@@ -128,7 +131,7 @@ export function Odometer({
                 roll ? (
                   <RollWheel count={column.count} reduced={reduced} />
                 ) : (
-                  <StepWheel count={column.count} rise={rise} reduced={reduced} />
+                  <StepWheel count={column.count} rise={rise} travel={stepTravel} reduced={reduced} />
                 )
               ) : (
                 column.text
@@ -145,15 +148,15 @@ export function Odometer({
  * One column: only its digit, which steps once to the new one when it changes (the old one leaving the way the number
  * moved, the new one coming in behind it, in the same cell), however far the number travelled. Calm, never a spin.
  */
-function StepWheel({ count, rise, reduced }: { count: number; rise: number; reduced: boolean }) {
+function StepWheel({ count, rise, travel, reduced }: { count: number; rise: number; travel: number; reduced: boolean }) {
   const digit = ((count % 10) + 10) % 10
   return (
     <span className="relative inline-grid overflow-hidden">
-      <AnimatePresence initial={false} custom={rise}>
+      <AnimatePresence initial={false} custom={rise * travel}>
         <motion.span
           key={digit}
           className="col-start-1 row-start-1 text-center"
-          custom={rise}
+          custom={rise * travel}
           variants={step}
           initial={reduced ? false : "enter"}
           animate="shown"
@@ -169,9 +172,9 @@ function StepWheel({ count, rise, reduced }: { count: number; rise: number; redu
 
 /** A digit's step: in from a little below (or above, when the number went down), out the other way, fading. */
 const step = {
-  enter: (dir: number) => ({ opacity: 0, y: `${dir * 55}%` }),
+  enter: (by: number) => ({ opacity: 0, y: `${by}%` }),
   shown: { opacity: 1, y: 0 },
-  leave: (dir: number) => ({ opacity: 0, y: `${dir * -55}%` }),
+  leave: (by: number) => ({ opacity: 0, y: `${-by}%` }),
 }
 const stepDuration = 0.3
 

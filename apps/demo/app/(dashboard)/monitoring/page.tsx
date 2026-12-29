@@ -55,7 +55,7 @@ export default async function MonitoringPage() {
       </section>
 
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card title={t("latency.title")} description={t("latency.description")} className="xl:col-span-2" classNames={{ body: "ps-2" }}>
+        <Card title={t("latency.title")} description={t("latency.description")} className="xl:col-span-2">
           <LatencyChart />
         </Card>
         <UptimeCard />

@@ -73,7 +73,7 @@ export default async function FinancePage() {
             </>
           }
           className="xl:col-span-2"
-          classNames={{ action: "text-end", body: "ps-2" }}
+          classNames={{ action: "text-end" }}
         >
           <CashFlowChart />
         </Card>

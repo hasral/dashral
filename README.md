@@ -11,6 +11,7 @@
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-155dfc?style=flat-square"></a>
   <a href="https://dashral.com/docs/installation"><img alt="shadcn registry: @dashral" src="https://img.shields.io/badge/shadcn%20registry-%40dashral-111111?style=flat-square"></a>
+  <a href="https://github.com/hasral/dashral/commits/main"><img alt="CI" src="https://img.shields.io/github/checks-status/hasral/dashral/main?style=flat-square&label=CI"></a>
   <a href="https://www.npmjs.com/package/@dashral/ui"><img alt="npm: @dashral/ui" src="https://img.shields.io/npm/v/%40dashral%2Fui?style=flat-square&label=npm%20%40dashral%2Fui&color=111111"></a>
   <img alt="122 components" src="https://img.shields.io/badge/components-122-155dfc?style=flat-square">
   <img alt="35 blocks" src="https://img.shields.io/badge/blocks-35-155dfc?style=flat-square">

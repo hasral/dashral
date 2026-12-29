@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-30
+
 ### Added
 
 - Transfer List (`@dashral/transfer-list`): two lists to move things between, a role's permissions, a project's people or an export's columns, in one tag. Tick rows and send them with the arrows, or double-click one; each travels to its place in the other list while the rest close up. A search over each list (`searchable`), pictures and descriptions, rows that stay where they are (`disabled`), Shift for a stretch, and the whole of it from the keyboard. The lists stack where it's narrow. `options`, `value`, `onValueChange`, `titles`, `height`, `empty`, `name`, and a field's `label`, `description` and `error`
@@ -15,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Button (Motion) with `holdToConfirm` holds on phones: a long press started the browser's text selection (Copy), which took the touch away and ended the hold. Sliding a finger off the button still lets go of it
 - The dashboards' chart cards line up with their titles: the axis values and the legend sat 16 px too far to the left (Overview, Finance and Monitoring)
 - Number Input's number no longer jumps as it changes: it settled in from more than half the field's height away (20 px), now from 5 px, and the Motion edition's digits step half as far
+- The agent skill (`skills/dashral`, also in new projects) links to dashral.com: its links to each component's and block's docs pointed at localhost
 
 ### Changed
 
@@ -287,7 +290,8 @@ The first release of Dashral: React components, their motion editions and a Next
 - The dashboard (`apps/demo`): Classic and Inset templates on Next.js 16 with an overview, files, settings, pricing, sign-in and sign-up, error pages, ⌘K search, notifications, a live theme customizer and three languages
 - `pnpm dashral init` sets up your own app from a fresh clone (template, pages, languages, name and look), and `pnpm dashral update` brings in later releases
 
-[Unreleased]: https://github.com/hasral/dashral/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/hasral/dashral/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/hasral/dashral/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/hasral/dashral/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/hasral/dashral/compare/v1.11.0...v1.12.0
 [1.11.0]: https://github.com/hasral/dashral/compare/v1.10.0...v1.11.0

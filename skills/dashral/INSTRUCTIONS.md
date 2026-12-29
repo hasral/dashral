@@ -2,7 +2,7 @@
 
 Paste this into AGENTS.md, CLAUDE.md or your editor's rules.
 
-- This project uses Dashral (http://localhost:3001). Before writing a component by hand, check http://localhost:3001/llms.txt and the component's Markdown page (http://localhost:3001/components/<slug>.md).
+- This project uses Dashral (https://dashral.com). Before writing a component by hand, check https://dashral.com/llms.txt and the component's Markdown page (https://dashral.com/components/<slug>.md).
 - Install with `npx shadcn@latest add @dashral/<slug>`; import from `@/components/dashral/<slug>`.
 - One tag with props: `<Input label description error />`, `<Select options />`, `<Dialog trigger title footer>`. Don't rebuild what a prop does.
 - `variant` is how much it stands out (solid, soft, outline, ghost, link); `color` is what it means (primary, neutral, info, success, warning, destructive, highlight).

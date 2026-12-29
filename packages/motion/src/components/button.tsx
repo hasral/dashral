@@ -105,6 +105,7 @@ export function Button({
   onPointerUp,
   onPointerLeave,
   onPointerCancel,
+  onContextMenu,
   onKeyDown,
   onKeyUp,
   ref,
@@ -245,6 +246,17 @@ export function Button({
     filling.current?.stop()
     filling.current = animate(fill, 0, spring.glide)
   }
+  // On a phone a long press is the browser's own: it selects the text around it, offers to copy it and takes the touch
+  // away, which ended the hold. Turning the touch down stops that; React's own touch listener is passive and can't.
+  React.useEffect(() => {
+    const node = button.current
+    if (!node || !holdMs) return
+    const keep = (event: TouchEvent) => {
+      if (event.touches.length === 1 && event.cancelable) event.preventDefault()
+    }
+    node.addEventListener("touchstart", keep, { passive: false })
+    return () => node.removeEventListener("touchstart", keep)
+  }, [holdMs])
   const enter = reduced ? { opacity: 0 } : iconOnly ? { opacity: 0, scale: 0.8 } : { opacity: 0, y: 4 }
 
   return (
@@ -260,7 +272,7 @@ export function Button({
         size,
         glow,
         // Colors still change in CSS; transform is this component's, so CSS mustn't ease it too.
-        className: cn("transition-[color,background-color,border-color,box-shadow,opacity]", holdMs > 0 && "relative overflow-hidden", className),
+        className: cn("transition-[color,background-color,border-color,box-shadow,opacity]", holdMs > 0 && "relative touch-manipulation overflow-hidden select-none [-webkit-touch-callout:none]", className),
       })}
       aria-busy={loading || undefined}
       aria-disabled={loading || props["aria-disabled"]}
@@ -279,6 +291,9 @@ export function Button({
         spent.current = false
         onPointerDown?.(event)
         if (event.button === 0) {
+          // A touch stays with what it started on, so sliding off wouldn't count as leaving; let go of, it does.
+          const target = event.target as Element
+          if (holdMs && target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId)
           const box = event.currentTarget.getBoundingClientRect()
           startHold(event.pointerType === "touch", { x: event.clientX - box.left, y: event.clientY - box.top })
         }
@@ -294,6 +309,10 @@ export function Button({
       onPointerCancel={(event: React.PointerEvent<HTMLButtonElement>) => {
         onPointerCancel?.(event)
         stopHold()
+      }}
+      onContextMenu={(event: React.MouseEvent<HTMLButtonElement>) => {
+        onContextMenu?.(event)
+        if (holding.current) event.preventDefault()
       }}
       onKeyDown={(event: React.KeyboardEvent<HTMLButtonElement>) => {
         if (!event.repeat) spent.current = false

@@ -305,6 +305,11 @@ export const defaultMessages = {
   diffRemovedLine: "Removed:",
   diffShowUnchanged: { one: "Show {count} unchanged line", other: "Show {count} unchanged lines" } as Message,
   diffNoChanges: "No changes",
+  // Transfer list
+  transferAvailable: "Available",
+  transferTo: "Move to {list}",
+  transferMoved: { one: "{count} item moved to {list}", other: "{count} items moved to {list}" } as Message,
+  transferEmpty: "Nothing here",
 }
 
 export type LocaleMessages = typeof defaultMessages

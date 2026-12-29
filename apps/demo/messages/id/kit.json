@@ -316,5 +316,12 @@
     "one": "Tampilkan {count} baris yang tidak berubah",
     "other": "Tampilkan {count} baris yang tidak berubah"
   },
-  "diffNoChanges": "Tidak ada perubahan"
+  "diffNoChanges": "Tidak ada perubahan",
+  "transferAvailable": "Tersedia",
+  "transferTo": "Pindahkan ke {list}",
+  "transferMoved": {
+    "one": "{count} item dipindahkan ke {list}",
+    "other": "{count} item dipindahkan ke {list}"
+  },
+  "transferEmpty": "Tidak ada apa-apa di sini"
 }

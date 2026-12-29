@@ -13,7 +13,7 @@
   <a href="https://dashral.com/docs/installation"><img alt="shadcn registry: @dashral" src="https://img.shields.io/badge/shadcn%20registry-%40dashral-111111?style=flat-square"></a>
   <a href="https://github.com/hasral/dashral/commits/main"><img alt="CI" src="https://img.shields.io/github/checks-status/hasral/dashral/main?style=flat-square&label=CI"></a>
   <a href="https://www.npmjs.com/package/@dashral/ui"><img alt="npm: @dashral/ui" src="https://img.shields.io/npm/v/%40dashral%2Fui?style=flat-square&label=npm%20%40dashral%2Fui&color=111111"></a>
-  <img alt="122 components" src="https://img.shields.io/badge/components-122-155dfc?style=flat-square">
+  <img alt="123 components" src="https://img.shields.io/badge/components-123-155dfc?style=flat-square">
   <img alt="35 blocks" src="https://img.shields.io/badge/blocks-35-155dfc?style=flat-square">
   <img alt="36 motion editions" src="https://img.shields.io/badge/motion%20editions-36-155dfc?style=flat-square">
   <a href="https://dashral.com/docs/ai#mcp"><img alt="MCP server: dashral.com/api/mcp" src="https://img.shields.io/badge/MCP-dashral.com%2Fapi%2Fmcp-111111?style=flat-square"></a>
@@ -141,7 +141,7 @@ One monorepo: the components, the blocks and a dashboard built from them. Their 
 
 | Part | What it is |
 | --- | --- |
-| **Components** · [`packages/ui`](packages/ui) | 122 accessible React components: inputs, selects, charts (area, line, bar and more), tables, overlays, a sidebar, seven for AI chat and more. The interactive ones are built on Radix UI. On npm as [`@dashral/ui`](https://www.npmjs.com/package/@dashral/ui). |
+| **Components** · [`packages/ui`](packages/ui) | 123 accessible React components: inputs, selects, charts (area, line, bar and more), tables, overlays, a sidebar, seven for AI chat and more. The interactive ones are built on Radix UI. On npm as [`@dashral/ui`](https://www.npmjs.com/package/@dashral/ui). |
 | **Motion** · [`packages/motion`](packages/motion) | 36 components with motion/react on top: the same props and look as the kit's, one import to swap. They add what CSS alone can't: numbers that roll, highlights that glide from item to item, a Dialog you swipe closed, a Button you hold to confirm. Try them at [dashral.com/docs/motion](https://dashral.com/docs/motion). On npm as [`@dashral/motion`](https://www.npmjs.com/package/@dashral/motion). |
 | **Blocks** · [`packages/blocks`](packages/blocks) | 35 free blocks, whole pieces of a page: an AI assistant, headers, sidebars, dashboard cards, heroes, features, pricing, testimonials, FAQ, calls to action, footers, sign-in, profile settings and a 404 page. Each takes your own data and actions through its props, with sample content by default. See them live at [dashral.com/blocks](https://dashral.com/blocks). |
 | **MCP server** · [`packages/mcp`](packages/mcp) | Lets your coding agent (Claude, Claude Code, Cursor, VS Code, Codex, Antigravity, v0) search the components, blocks, screens and templates, read their docs and Dashral's rules, and get their install command or source. Hosted at `https://dashral.com/api/mcp`, and on npm as [`@dashral/mcp`](https://www.npmjs.com/package/@dashral/mcp). |
@@ -347,7 +347,7 @@ Dashral Pro builds on this repository with the dashboards and apps a product nee
 
 | | Free | Pro |
 | --- | :---: | :---: |
-| 122 accessible components (seven for AI chat), docs and the shadcn registry | ✓ | ✓ |
+| 123 accessible components (seven for AI chat), docs and the shadcn registry | ✓ | ✓ |
 | 35 blocks: an AI assistant, headers, sidebars, dashboard, heroes, features, pricing, testimonials, FAQ, calls to action, footers, sign-in, profile settings, a 404 page | ✓ | ✓ |
 | Classic dashboard template: overview, finance, projects, support, inventory, monitoring, files, AI assistant, getting started, settings, pricing, sign-in and error pages | ✓ | ✓ |
 | Inset dashboard template: overview, customers, invoices, activity, reports, team, billing, API keys, integrations, settings and pricing, in black and white | ✓ | ✓ |

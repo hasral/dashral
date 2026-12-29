@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Transfer List (`@dashral/transfer-list`): two lists to move things between, a role's permissions, a project's people or an export's columns, in one tag. Tick rows and send them with the arrows, or double-click one; each travels to its place in the other list while the rest close up. A search over each list (`searchable`), pictures and descriptions, rows that stay where they are (`disabled`), Shift for a stretch, and the whole of it from the keyboard. The lists stack where it's narrow. `options`, `value`, `onValueChange`, `titles`, `height`, `empty`, `name`, and a field's `label`, `description` and `error`
 - Dashral's MCP server: connect `https://dashral.com/api/mcp` in Claude (Settings → Connectors), Claude Code (`claude mcp add --transport http dashral https://dashral.com/api/mcp`), Cursor, VS Code, Codex, Antigravity or v0, or run it locally with `npx -y @dashral/mcp` (`packages/mcp`). A coding agent searches the components, Motion editions, blocks, screens and templates by what it needs, reads their docs and Dashral's rules, and gets the install command or the source. Five read-only tools (`search`, `get_docs`, `get_source`, `get_guide`, `list`); Pro source by signing in at `https://dashral.com/api/mcp/pro`, or with a license key (a bearer token, or `DASHRAL_LICENSE_KEY` locally). The package exports the tools without a transport (`createDashralServer`) to serve them your own way. No dependencies, Node 20 or later
 
 ### Fixed

@@ -316,5 +316,12 @@
     "one": "Show {count} unchanged line",
     "other": "Show {count} unchanged lines"
   },
-  "diffNoChanges": "No changes"
+  "diffNoChanges": "No changes",
+  "transferAvailable": "Available",
+  "transferTo": "Move to {list}",
+  "transferMoved": {
+    "one": "{count} item moved to {list}",
+    "other": "{count} items moved to {list}"
+  },
+  "transferEmpty": "Nothing here"
 }

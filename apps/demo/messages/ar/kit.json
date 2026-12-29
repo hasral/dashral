@@ -388,5 +388,16 @@
     "many": "إظهار {count} سطرًا غير متغير",
     "other": "إظهار {count} سطر غير متغير"
   },
-  "diffNoChanges": "لا توجد تغييرات"
+  "diffNoChanges": "لا توجد تغييرات",
+  "transferAvailable": "المتاح",
+  "transferTo": "نقل إلى {list}",
+  "transferMoved": {
+    "zero": "لم يُنقل أي عنصر إلى {list}",
+    "one": "نُقل عنصر واحد إلى {list}",
+    "two": "نُقل عنصران إلى {list}",
+    "few": "نُقلت {count} عناصر إلى {list}",
+    "many": "نُقل {count} عنصرًا إلى {list}",
+    "other": "نُقل {count} عنصر إلى {list}"
+  },
+  "transferEmpty": "لا شيء هنا"
 }

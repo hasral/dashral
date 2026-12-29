@@ -158,7 +158,7 @@ function MultiSelectControl({
                     <span
                       aria-hidden
                       className={cn(
-                        "flex size-4 items-center justify-center rounded-[4px] border border-input",
+                        "flex size-4 items-center justify-center rounded-[25%] border border-input",
                         checked && "border-primary bg-primary text-primary-foreground"
                       )}
                     >

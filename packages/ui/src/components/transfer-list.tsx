@@ -410,7 +410,7 @@ function Panel({
                 <span
                   aria-hidden
                   className={cn(
-                    "flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input shadow-xs transition-colors",
+                    "flex size-4 shrink-0 items-center justify-center rounded-[25%] border border-input shadow-xs transition-colors",
                     on && "border-primary bg-primary text-primary-foreground"
                   )}
                 >

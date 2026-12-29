@@ -344,7 +344,7 @@ function TreeView({
                   focusRow(item.id)
                   activate(item)
                 }}
-                className="flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input shadow-xs transition-[color,background-color,border-color] data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground"
+                className="flex size-4 shrink-0 items-center justify-center rounded-[25%] border border-input shadow-xs transition-[color,background-color,border-color] data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=indeterminate]:text-primary-foreground"
               >
                 {state === true && <CheckIcon className="size-3.5 animate-in zoom-in-50 fade-in-0 duration-(--duration-standard) ease-spring motion-reduce:animate-none" />}
                 {state === "mixed" && <MinusIcon className="size-3.5" />}

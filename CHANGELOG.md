@@ -5,6 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `@dashral/editor`, a new npm package for the Rich Text Editor: `npm install @dashral/editor`, then import it from `@dashral/editor/components/rich-text-editor` and its styles from `@dashral/editor/styles.css`. The same component and props. The shadcn command and its URL stay the same
+
+### Changed
+
+- `@dashral/ui` installs three packages fewer: `clsx`, `class-variance-authority` and `tw-animate-css` are gone. `cn()`, `buttonVariants`, `spinnerVariants` and the `animate-in` classes work as before. If your own code imports one of the three, add it to your `package.json`. If you copy the theme by hand, copy `tw-animate.css` beside `globals.css`
+
+### Deprecated
+
+- `@dashral/ui/components/rich-text-editor`: import it from `@dashral/editor/components/rich-text-editor`. The old import works until 2.0, which takes Tiptap out of `@dashral/ui`. Nothing changes if you added the editor with the shadcn CLI
+
 ## [1.14.0] - 2026-12-30
 
 ### Added

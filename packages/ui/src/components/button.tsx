@@ -1,6 +1,5 @@
 import * as React from "react"
 import { Slot } from "radix-ui"
-import { cva } from "class-variance-authority"
 import { Loader2 } from "lucide-react"
 
 import { cn } from "../lib/utils"
@@ -80,46 +79,41 @@ const glows: Record<ButtonColor, string> = {
 // It presses in a little, except where it anchors a menu, popover, tooltip or listbox (Radix marks those with data-state
 // or aria-haspopup): Radix measures the trigger as it opens, and a shrinking one would place the layer a hair off. A
 // Motion button (@dashral/motion, data-press="motion") presses on its own spring instead.
-const buttonBase = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none motion-safe:enabled:not-aria-busy:not-data-[state]:not-data-[press=motion]:not-[[aria-haspopup]]:not-[[role=combobox]]:active:scale-[0.97] aria-busy:cursor-progress focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-destructive/15 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      size: {
-        // Each size has a square one for an icon alone, at the same height: xs and icon-xs, sm and icon-sm, and so on.
-        // With an icon beside the label (however deep it sits) the sides tighten; the loading spinner doesn't count, so the
-        // width holds while it spins.
-        xs: "h-7 gap-1 rounded-md px-2.5 text-xs has-[svg:not([data-spinner])]:px-2 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-8 gap-1.5 rounded-md px-3 has-[svg:not([data-spinner])]:px-2.5",
-        default: "h-9 px-4 py-2 has-[svg:not([data-spinner])]:px-3",
-        lg: "h-10 rounded-md px-6 has-[svg:not([data-spinner])]:px-4",
-        "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3.5",
-        "icon-sm": "size-8",
-        icon: "size-9",
-        "icon-lg": "size-10",
-        // Text-sized, for a link-style button inside a sentence or a row of small text.
-        inline: "h-auto gap-1 rounded-sm p-0 text-[length:inherit]",
-      },
-    },
-    defaultVariants: { size: "default" },
-  }
-)
+const base =
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all outline-none motion-safe:enabled:not-aria-busy:not-data-[state]:not-data-[press=motion]:not-[[aria-haspopup]]:not-[[role=combobox]]:active:scale-[0.97] aria-busy:cursor-progress focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-destructive/15 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+
+const sizes = {
+  // Each size has a square one for an icon alone, at the same height: xs and icon-xs, sm and icon-sm, and so on.
+  // With an icon beside the label (however deep it sits) the sides tighten; the loading spinner doesn't count, so the
+  // width holds while it spins.
+  xs: "h-7 gap-1 rounded-md px-2.5 text-xs has-[svg:not([data-spinner])]:px-2 [&_svg:not([class*='size-'])]:size-3.5",
+  sm: "h-8 gap-1.5 rounded-md px-3 has-[svg:not([data-spinner])]:px-2.5",
+  default: "h-9 px-4 py-2 has-[svg:not([data-spinner])]:px-3",
+  lg: "h-10 rounded-md px-6 has-[svg:not([data-spinner])]:px-4",
+  "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3.5",
+  "icon-sm": "size-8",
+  icon: "size-9",
+  "icon-lg": "size-10",
+  // Text-sized, for a link-style button inside a sentence or a row of small text.
+  inline: "h-auto gap-1 rounded-sm p-0 text-[length:inherit]",
+}
 
 type ButtonStyleProps = {
   /** How much the button stands out: solid, soft, outline, ghost or link. */
   variant?: ButtonVariant | null
   /** Its color. Solid, soft and link default to primary; outline and ghost to neutral. */
   color?: ButtonColor | null
-  size?: "xs" | "sm" | "default" | "lg" | "icon-xs" | "icon-sm" | "icon" | "icon-lg" | "inline" | null
+  size?: keyof typeof sizes | null
   /** A soft colored glow under a solid button. */
   glow?: boolean
   className?: string
 }
 
 /** The classes for a button, for an element that should look like one (a Link, a menu trigger). */
-function buttonVariants({ variant, color, size, glow, className }: ButtonStyleProps = {}) {
+function buttonVariants({ variant, color, size = "default", glow, className }: ButtonStyleProps = {}) {
   const kind = variant ?? "solid"
   const tone = color ?? defaultColors[kind]
-  return cn(buttonBase({ size }), tones[kind][tone], glow && kind === "solid" && glows[tone], className)
+  return cn(base, size && sizes[size], tones[kind][tone], glow && kind === "solid" && glows[tone], className)
 }
 
 const spin = "animate-spin motion-reduce:animate-[spin_1.5s_linear_infinite]"

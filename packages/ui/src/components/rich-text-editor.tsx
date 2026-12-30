@@ -120,6 +120,8 @@ type RichTextEditorProps = Omit<React.ComponentProps<"div">, "defaultValue" | "o
  * A rich text field in one tag: headings, bold, italic, lists, quotes and links from a toolbar, the keyboard (⌘B) or
  * markdown as you type (## , - , > , **bold**). Its value is HTML, so it works in forms and with a label, hint and
  * error like any field. Built on Tiptap.
+ *
+ * @deprecated With the npm package, import it from `@dashral/editor/components/rich-text-editor`: it leaves `@dashral/ui` in 2.0.
  */
 function RichTextEditor(props: RichTextEditorProps) {
   const [field, control] = splitFieldProps(props)

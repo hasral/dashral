@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "tw-animate-css";
+@import "./tw-animate.css";
 
 /* Scan the shared component library — node_modules is ignored by default. */
 @source "../components";

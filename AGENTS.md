@@ -17,6 +17,7 @@ alike. They come from mistakes already made here, so follow them even where anot
 | --- | --- | --- |
 | `packages/ui` | `@dashral/ui`: the components, theme tokens (`src/styles`), shared `lib/` | Published to npm from `dist/`; imports inside it stay relative |
 | `packages/motion` | `@dashral/motion`: Motion editions on motion/react | Same props and look as the kit component they build on |
+| `packages/editor` | `@dashral/editor`: the Rich Text Editor for npm, on Tiptap | Until 2.0 it passes on the one in `packages/ui`: change that one |
 | `packages/blocks` | Blocks: whole sections of a page, built from the components | |
 | `packages/pro` | Pro components (in Dashral Pro only) | |
 | `apps/demo` | The dashboard template (Classic in `app/(dashboard)`, Inset in `app/inset`) | Imports only `@dashral/ui`, `@dashral/motion` and its own files |
@@ -61,8 +62,8 @@ Every component, block and page must look right in every theme the customizer ca
 
 ## Motion
 
-- **Every component moves, even without motion/react.** The plain edition animates with CSS (tw-animate, transitions)
-  or the Web Animations API on the motion tokens (`--duration-fast`, `--duration-standard`, `--duration-considered`,
+- **Every component moves, even without motion/react.** The plain edition animates with CSS (the kit's copy of tw-animate-css,
+  transitions) or the Web Animations API on the motion tokens (`--duration-fast`, `--duration-standard`, `--duration-considered`,
   `--ease-standard`, `--ease-enter`, `--ease-exit`). `packages/ui` never imports motion/react; Motion
   editions, Pro components and the blocks that need it do.
 - **Smooth tweens, no springy overshoot** on surfaces (`[0.4, 0, 0.2, 1]`, about 0.25 to 0.45 s). A small press scale is

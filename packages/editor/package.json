@@ -1,0 +1,67 @@
+{
+  "name": "@dashral/editor",
+  "version": "1.14.0",
+  "description": "Dashral's rich text editor for React, on Tiptap: headings, lists, links and markdown shortcuts, with HTML as its value. MIT.",
+  "license": "MIT",
+  "homepage": "https://dashral.com/docs/installation",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hasral/dashral.git",
+    "directory": "packages/editor"
+  },
+  "bugs": "https://github.com/hasral/dashral/issues",
+  "keywords": [
+    "react",
+    "components",
+    "rich-text-editor",
+    "editor",
+    "tiptap",
+    "tailwindcss",
+    "dashral"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./styles.css": "./src/styles.css",
+    "./components/*": "./src/components/*.tsx"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./styles.css": "./dist/styles.css",
+      "./components/*": {
+        "types": "./dist/components/*.d.ts",
+        "default": "./dist/components/*.js"
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "clean": "rm -rf .turbo node_modules",
+    "build:npm": "node ../../scripts/build-package.mjs",
+    "prepack": "node ../../scripts/build-package.mjs"
+  },
+  "devDependencies": {
+    "@dashral/typescript-config": "workspace:*",
+    "@dashral/ui": "workspace:*",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.12.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.71.2"
+  },
+  "peerDependencies": {
+    "@dashral/ui": "workspace:^",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

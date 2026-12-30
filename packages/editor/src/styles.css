@@ -1,0 +1,3 @@
+/* Import after @dashral/ui/globals.css: Tailwind then finds the editor's classes too (node_modules is ignored by
+   default). */
+@source "./components";

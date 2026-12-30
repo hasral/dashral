@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Builds a kit package (packages/ui or packages/motion) for npm, into its dist/: one .js and one .d.ts per source file,
-// in the same folders as src/, so `@dashral/ui/components/button` stays one small file and "use client" stays at the
-// top of each. The CSS is copied as it is; globals.css's `@source "../components"` then points at dist/components, so
+// Builds a kit package (packages/ui, packages/motion or packages/editor) for npm, into its dist/: one .js and one .d.ts
+// per source file, in the same folders as src/, so `@dashral/ui/components/button` stays one small file and "use client"
+// stays at the top of each. The CSS is copied as it is; globals.css's `@source "../components"` then points at dist/components, so
 // Tailwind finds the classes inside node_modules.
 //
 // Run from the package's folder: `pnpm build:npm` (it runs before `pnpm publish` too, as prepack). Inside this
@@ -19,7 +19,7 @@ const src = join(root, "src")
 const dist = join(root, "dist")
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 if (!existsSync(src)) {
-  console.error(`✖ No src/ in ${root}: run this from packages/ui or packages/motion.`)
+  console.error(`✖ No src/ in ${root}: run this from packages/ui, packages/motion or packages/editor.`)
   exit(1)
 }
 
@@ -35,8 +35,8 @@ function walk(dir, files = []) {
 rmSync(dist, { recursive: true, force: true })
 
 // 1. TypeScript: the JavaScript and the type declarations. A package that imports another kit package
-// (@dashral/motion → @dashral/ui) reads that one's built declarations, so build @dashral/ui first.
-const kitDeps = Object.keys(pkg.dependencies ?? {}).filter((name) => name.startsWith("@dashral/"))
+// (@dashral/motion or @dashral/editor → @dashral/ui) reads that one's built declarations, so build @dashral/ui first.
+const kitDeps = Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies }).filter((name) => name.startsWith("@dashral/"))
 const paths = {}
 for (const name of kitDeps) {
   const folder = join(root, "..", name.split("/")[1], "dist")

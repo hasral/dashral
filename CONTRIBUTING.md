@@ -50,7 +50,7 @@ pnpm build
   npm) and its own files, nothing else from `packages/` (copy a block into the app instead): `--layout flat` turns
   those imports into npm dependencies. Check a change with `pnpm dashral init --layout flat --yes` in a copy, then
   `pnpm install && pnpm typecheck` there (until the release is on npm, point `@dashral/ui` at `pnpm pack`'s tarball).
-- **`@dashral/ui` and `@dashral/motion` are published from `dist/`.** `pnpm build:npm` in the package builds it (one file
+- **`@dashral/ui`, `@dashral/motion` and `@dashral/editor` are published from `dist/`.** `pnpm build:npm` in the package builds it (one file
   per component, so a new component needs nothing else); keep its imports relative inside the package, and a component
   that uses hooks or events starts with `"use client"`. They're published with `pnpm publish` (not npm: it turns
   `workspace:^` and `publishConfig` into what npm needs) at each release, at the release's version.

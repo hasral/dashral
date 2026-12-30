@@ -1,6 +1,6 @@
 {
   "name": "@dashral/editor",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "description": "Dashral's rich text editor for React, on Tiptap: headings, lists, links and markdown shortcuts, with HTML as its value. MIT.",
   "license": "MIT",
   "homepage": "https://dashral.com/docs/installation",

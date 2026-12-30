@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-30
+
 ### Added
 
 - `@dashral/editor`, a new npm package for the Rich Text Editor: `npm install @dashral/editor`, then import it from `@dashral/editor/components/rich-text-editor` and its styles from `@dashral/editor/styles.css`. The same component and props. The shadcn command and its URL stay the same
@@ -302,7 +304,8 @@ The first release of Dashral: React components, their motion editions and a Next
 - The dashboard (`apps/demo`): Classic and Inset templates on Next.js 16 with an overview, files, settings, pricing, sign-in and sign-up, error pages, ⌘K search, notifications, a live theme customizer and three languages
 - `pnpm dashral init` sets up your own app from a fresh clone (template, pages, languages, name and look), and `pnpm dashral update` brings in later releases
 
-[Unreleased]: https://github.com/hasral/dashral/compare/v1.14.0...HEAD
+[Unreleased]: https://github.com/hasral/dashral/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/hasral/dashral/compare/v1.14.0...v1.15.0
 [1.14.0]: https://github.com/hasral/dashral/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/hasral/dashral/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/hasral/dashral/compare/v1.11.0...v1.12.0

@@ -646,6 +646,7 @@ function releaseTarget(flags, remote) {
  */
 function handOff(release, name) {
   const runner = mkdtempSync(join(tmpdir(), "dashral-update-"))
+  let status = 0
   try {
     git(`worktree add --detach ${JSON.stringify(runner)} ${release}`)
     execSync(`node ${JSON.stringify(join(runner, "scripts/dashral.mjs"))} update --merge ${release} --name ${JSON.stringify(name)}`, {
@@ -655,12 +656,13 @@ function handOff(release, name) {
     })
   } catch (error) {
     // The release's script said why it stopped (conflicts to fix, say).
-    exit(error.status ?? 1)
+    status = error.status ?? 1
   } finally {
     tryGit(`worktree remove --force ${JSON.stringify(runner)}`)
     rmSync(runner, { recursive: true, force: true })
     tryGit("worktree prune")
   }
+  if (status) exit(status)
 }
 
 /** Step 1: the release, fetched and merged, with the conflicts on files this project removed resolved as removed. */

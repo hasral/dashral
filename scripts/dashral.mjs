@@ -20,7 +20,8 @@
 // more are deleted.
 
 import { execSync } from "node:child_process"
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import { dirname, join, relative, resolve } from "node:path"
 import { argv, exit, stdin, stdout } from "node:process"
 import { createInterface } from "node:readline/promises"
@@ -639,6 +640,31 @@ function releaseTarget(flags, remote) {
   return { ref: `${releasesRef}/${newest}`, name: newest }
 }
 
+/**
+ * Runs the release's copy of this script on this project (`update --merge`), from a worktree outside it. Kept until
+ * the update is done: the release's script runs `--continue` itself.
+ */
+function handOff(release, name) {
+  const runner = mkdtempSync(join(tmpdir(), "dashral-update-"))
+  let status = 0
+  try {
+    git(`worktree add --detach ${JSON.stringify(runner)} ${release}`)
+    execSync(`node ${JSON.stringify(join(runner, "scripts/dashral.mjs"))} update --merge ${release} --name ${JSON.stringify(name)}`, {
+      cwd: root,
+      env: { ...process.env, DASHRAL_ROOT: root, DASHRAL_UPDATE_RUNNER: "1" },
+      stdio: "inherit",
+    })
+  } catch (error) {
+    // The release's script said why it stopped (conflicts to fix, say).
+    status = error.status ?? 1
+  } finally {
+    tryGit(`worktree remove --force ${JSON.stringify(runner)}`)
+    rmSync(runner, { recursive: true, force: true })
+    tryGit("worktree prune")
+  }
+  if (status) exit(status)
+}
+
 /** Step 1: the release, fetched and merged, with the conflicts on files this project removed resolved as removed. */
 function startUpdate(flags) {
   if (!existsSync(record)) fail("This project wasn't set up with `pnpm dashral init`: update it with git (fetch and merge) instead.")
@@ -663,6 +689,10 @@ function startUpdate(flags) {
     console.log(`\n✔ Already up to date: your project has ${target.name}.`)
     return
   }
+  // A release whose script can merge itself into a project (2.0 and newer) does: it knows what it moved where, which
+  // this copy can't. Earlier releases are merged by this one.
+  const theirs = tryGit(`show ${release}:scripts/dashral.mjs`)
+  if (theirs && /^function mergeRelease\(/m.test(theirs)) return handOff(release, target.name)
   console.log(`Bringing in ${target.name}…`)
   const replayed = replaySetup(answers, git(`merge-base HEAD ${release}`).trim(), release)
   if (replayed) {

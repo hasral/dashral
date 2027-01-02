@@ -1,8 +1,8 @@
 # @dashral/mcp
 
-Dashral's MCP server. Your coding agent (Claude, Claude Code, Cursor, VS Code, Codex, Antigravity, v0, …) searches Dashral's
-components, Motion editions, blocks, screens and templates, reads their docs and Dashral's rules, and installs them
-with the shadcn CLI, so it builds with Dashral instead of guessing.
+Dashral's MCP server. Your coding agent (Claude, Claude Code, Cursor, VS Code, Codex, Copilot CLI, Antigravity, v0,
+…) searches Dashral's components, Motion editions, blocks, screens and templates, reads their docs and Dashral's
+rules, and installs them with the shadcn CLI, so it builds with Dashral instead of guessing.
 
 It reads what [dashral.com](https://dashral.com) publishes (the catalog, the Markdown docs, the agent skill and the
 shadcn registry), so it's always as new as the site. No dependencies; Node 20 or later.
@@ -22,6 +22,7 @@ https://dashral.com/api/mcp
 | Cursor | `.cursor/mcp.json`: `{ "mcpServers": { "dashral": { "url": "https://dashral.com/api/mcp" } } }` |
 | VS Code | `.vscode/mcp.json`: `{ "servers": { "dashral": { "type": "http", "url": "https://dashral.com/api/mcp" } } }` |
 | Codex | `~/.codex/config.toml`: `[mcp_servers.dashral]` then `url = "https://dashral.com/api/mcp"` |
+| Copilot CLI | `copilot mcp add --transport http dashral https://dashral.com/api/mcp` |
 | Antigravity | `~/.gemini/config/mcp_config.json`: `{ "mcpServers": { "dashral": { "serverUrl": "https://dashral.com/api/mcp" } } }` |
 | v0 | Prompt form → **+** → **MCPs** → a custom MCP server with the URL, auth **No Auth** |
 

@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The MCP server's setup for GitHub Copilot CLI: `copilot mcp add --transport http dashral https://dashral.com/api/mcp`
 
+### Fixed
+
+- `pnpm dashral update` lets a release whose script can merge itself (2.0 and newer) do the merge, so your changes to files it moved follow their code. Update to this release first, then to 2.0
+
 ## [1.15.0] - 2026-12-30
 
 ### Added

@@ -42,6 +42,64 @@
 
 Dashral is a set of accessible React components and blocks, and a Next.js admin dashboard built from them. It's free and open source, and it moves the way good software does: numbers count, lines draw, highlights slide into place. Add any component or block to your project with the shadcn CLI, or start from the dashboard template, and connect your coding agent to Dashral's [MCP server](#use-it-with-your-coding-agent) so it builds with them too. Built with Next.js 16, React 19, TypeScript, Tailwind CSS v4 and Radix UI.
 
+## Dashboards
+
+A Next.js admin template built from the components, in two layouts, with ⌘K search, a theme customizer and three languages. Free and in this repository ([`apps/demo`](apps/demo)); click around in the [live demo](https://demo.dashral.com).
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://demo.dashral.com"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/dashboards/classic-overview-dark.webp">
+<img alt="Classic: A store's overview, finance, projects, support, inventory and monitoring, files, an AI assistant, settings, pricing and sign-in." src="./.github/assets/dashboards/classic-overview-light.webp" width="100%">
+</picture></a>
+<br><a href="https://demo.dashral.com"><b>Classic</b></a><br>
+<sub>A store's overview, finance, projects, support, inventory and monitoring, files, an AI assistant, settings, pricing and sign-in.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="https://demo.dashral.com/inset"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/dashboards/inset-overview-dark.webp">
+<img alt="Inset: A SaaS back office in black and white: customers, invoices, activity, reports, team, billing, API keys and integrations." src="./.github/assets/dashboards/inset-overview-light.webp" width="100%">
+</picture></a>
+<br><a href="https://demo.dashral.com/inset"><b>Inset</b></a><br>
+<sub>A SaaS back office in black and white: customers, invoices, activity, reports, team, billing, API keys and integrations.</sub>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="25%" valign="top">
+<a href="https://demo.dashral.com/finance"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/dashboards/finance-dark.webp">
+<img alt="Finance" src="./.github/assets/dashboards/finance-light.webp" width="100%">
+</picture></a>
+<br><sub><a href="https://demo.dashral.com/finance">Finance</a></sub>
+</td>
+<td width="25%" valign="top">
+<a href="https://demo.dashral.com/monitoring"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/dashboards/monitoring-dark.webp">
+<img alt="Monitoring" src="./.github/assets/dashboards/monitoring-light.webp" width="100%">
+</picture></a>
+<br><sub><a href="https://demo.dashral.com/monitoring">Monitoring</a></sub>
+</td>
+<td width="25%" valign="top">
+<a href="https://demo.dashral.com/inset/customers"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/dashboards/customers-dark.webp">
+<img alt="Customers (Inset)" src="./.github/assets/dashboards/customers-light.webp" width="100%">
+</picture></a>
+<br><sub><a href="https://demo.dashral.com/inset/customers">Customers (Inset)</a></sub>
+</td>
+<td width="25%" valign="top">
+<a href="https://demo.dashral.com/login"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/dashboards/sign-in-dark.webp">
+<img alt="Sign in" src="./.github/assets/dashboards/sign-in-light.webp" width="100%">
+</picture></a>
+<br><sub><a href="https://demo.dashral.com/login">Sign in</a></sub>
+</td>
+</tr>
+</table>
+
 ## Showcase
 
 Recorded live from [dashral.com](https://dashral.com): the real components, not mockups. Everything here is free and in this repository.
@@ -144,7 +202,7 @@ One monorepo: the components, the blocks and a dashboard built from them. Their 
 | **Components** · [`packages/ui`](packages/ui) | 123 accessible React components: inputs, selects, charts (area, line, bar and more), tables, overlays, a sidebar, seven for AI chat and more. The interactive ones are built on Radix UI. On npm as [`@dashral/ui`](https://www.npmjs.com/package/@dashral/ui). |
 | **Motion** · [`packages/motion`](packages/motion) | 36 components with motion/react on top: the same props and look as the kit's, one import to swap. They add what CSS alone can't: numbers that roll, highlights that glide from item to item, a Dialog you swipe closed, a Button you hold to confirm. Try them at [dashral.com/docs/motion](https://dashral.com/docs/motion). On npm as [`@dashral/motion`](https://www.npmjs.com/package/@dashral/motion). |
 | **Blocks** · [`packages/blocks`](packages/blocks) | 35 free blocks, whole pieces of a page: an AI assistant, headers, sidebars, dashboard cards, heroes, features, pricing, testimonials, FAQ, calls to action, footers, sign-in, profile settings and a 404 page. Each takes your own data and actions through its props, with sample content by default. See them live at [dashral.com/blocks](https://dashral.com/blocks). |
-| **MCP server** · [`packages/mcp`](packages/mcp) | Lets your coding agent (Claude, Claude Code, Cursor, VS Code, Codex, Antigravity, v0) search the components, blocks, screens and templates, read their docs and Dashral's rules, and get their install command or source. Hosted at `https://dashral.com/api/mcp`, and on npm as [`@dashral/mcp`](https://www.npmjs.com/package/@dashral/mcp). |
+| **MCP server** · [`packages/mcp`](packages/mcp) | Lets your coding agent (Claude, Claude Code, Cursor, VS Code, Codex, Copilot CLI, Antigravity, v0) search the components, blocks, screens and templates, read their docs and Dashral's rules, and get their install command or source. Hosted at `https://dashral.com/api/mcp`, and on npm as [`@dashral/mcp`](https://www.npmjs.com/package/@dashral/mcp). |
 | **Dashboard** · [`apps/demo`](apps/demo) | A Next.js admin template built from the components, in two layouts: Classic (overview, finance, projects, support, inventory and monitoring dashboards, files, an AI assistant, getting started, settings, pricing, sign-in with two-factor and error pages) and Inset (eleven pages, in black and white), with ⌘K search over everything. |
 
 The details are the point. Motion runs on three durations and four curves written in CSS, so numbers count, lines draw and highlights slide the same way everywhere, and all of it steps aside for reduced motion; the Motion editions go further, with controls you drag, hold and sweep. Every component page lists what the keyboard does and what a screen reader hears. Colors, radius and card styles are CSS variables in light and dark, with a theme customizer in the dashboard, chart colors in a colorblind-safe order and status colors that keep text readable. English, Bahasa Indonesia and Arabic, laid out right to left, are built in.

@@ -692,7 +692,7 @@ function startUpdate(flags) {
   // A release whose script can merge itself into a project (2.0 and newer) does: it knows what it moved where, which
   // this copy can't. Earlier releases are merged by this one.
   const theirs = tryGit(`show ${release}:scripts/dashral.mjs`)
-  if (theirs?.includes("update --merge <commit>")) return handOff(release, target.name)
+  if (theirs && /^function mergeRelease\(/m.test(theirs)) return handOff(release, target.name)
   console.log(`Bringing in ${target.name}…`)
   const replayed = replaySetup(answers, git(`merge-base HEAD ${release}`).trim(), release)
   if (replayed) {
